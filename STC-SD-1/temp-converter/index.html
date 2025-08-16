@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-size: cover;
+            background-position: center;
+            transition: background-image 0.5s ease-in-out;
+        }
+        .character {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 150px;
+            transition: opacity 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen text-white">
+
+    <div class="bg-black bg-opacity-60 p-6 rounded-2xl shadow-lg text-center">
+        <h1 class="text-3xl font-bold mb-4">🌡 Temperature Converter</h1>
+
+        <input id="tempInput" type="number" placeholder="Enter temperature" class="p-2 rounded text-black w-60 mb-4">
+
+        <select id="unitSelect" class="p-2 rounded text-black w-60 mb-4">
+            <option value="C">Celsius (°C)</option>
+            <option value="F">Fahrenheit (°F)</option>
+            <option value="K">Kelvin (K)</option>
+        </select>
+
+        <button onclick="convertTemp()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
+            Convert
+        </button>
+
+        <div id="result" class="mt-4 text-lg"></div>
+    </div>
+
+    <img id="characterImg" class="character" src="assents/char_normal.png" alt="Character">
+
+    <script>
+        function convertTemp() {
+            let input = parseFloat(document.getElementById("tempInput").value);
+            let unit = document.getElementById("unitSelect").value;
+            let celsius;
+
+            if (isNaN(input)) {
+                document.getElementById("result").innerHTML = "❌ Please enter a valid number";
+                return;
+            }
+
+            if (unit === "C") {
+                celsius = input;
+            } else if (unit === "F") {
+                celsius = (input - 32) * 5 / 9;
+            } else if (unit === "K") {
+                celsius = input - 273.15;
+            }
+
+            let fahrenheit = (celsius * 9 / 5) + 32;
+            let kelvin = celsius + 273.15;
+
+            document.getElementById("result").innerHTML =
+                `🌡 ${celsius.toFixed(2)} °C<br>🔥 ${fahrenheit.toFixed(2)} °F<br>❄ ${kelvin.toFixed(2)} K`;
+
+            updateTheme(celsius);
+        }
+
+        function updateTheme(celsius) {
+            let bgImage, charImage;
+
+            if (celsius < 15) {
+                bgImage = "assents/cold.jpg";
+                charImage = "assents/char_cold.png";
+            } else if (celsius > 30) {
+                bgImage = "assents/hot.jpg";
+                charImage = "assents/char_hot.png";
+            } else {
+                bgImage = "assents/normal.jpg";
+                charImage = "assents/char_normal.png";
+            }
+
+            document.body.style.backgroundImage = `url('${bgImage}')`;
+            document.getElementById("characterImg").src = charImage;
+        }
+
+        // Set default background on load
+        document.body.style.backgroundImage = "url('assents/normal.jpg')";
+    </script>
+
+</body>
+</html>
